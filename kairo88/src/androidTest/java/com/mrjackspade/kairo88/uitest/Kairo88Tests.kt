@@ -49,6 +49,10 @@ object Kairo88App : AppUnderTest() {
     override val mediaSwap = MediaSwap("Angelus: Akuma no Fukuin", "Drive 2", "(Disk C)", filler = "d88")
     override val mouseGame = "Ishido: The Way of Stones"
     override val keyboardGame = "Thunder Force"
+    // Thunder Force's demo scrolls on without end: its picture never holds for a state to be saved
+    // on (it only seemed to while pictures were compared at points on one colour of its dither).
+    // Ishido waits for the player.
+    override val stateGame = "Ishido: The Way of Stones"
 }
 
 class Kairo88FirstRunTests : FirstRunTests() { override val app = Kairo88App }
